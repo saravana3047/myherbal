@@ -1,0 +1,189 @@
+@mixin btnCommon(
+  $radius,
+  $p,
+  $gap,
+  $font-size,
+  $font-weight
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $gap;
+  padding: $p;
+  border-radius: $radius;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+
+  font-size: $font-size;
+  font-weight: $font-weight;
+
+  outline: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus,
+  &:focus-visible,
+  &:active {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+
+
+@mixin btnIcon(
+  $size: 30px,
+  $bg: transparent,
+  $color: #fff,
+  $shadow: 0 2px 6px rgba(0,0,0,0.06)
+) {
+  width: $size;
+  height: $size;
+  min-width: $size;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg;
+  box-shadow: $shadow;
+
+  i,
+  svg {
+    color: $color;
+    font-size: 14px; 
+    line-height: 1;
+    display: block;
+  }
+}
+
+@mixin primaryButton(
+  $bg: #58A186,
+  $color: #fff,
+  $radius: 37px,
+  $p: 10px 16px,
+  $gap: 6px
+) {
+  @include btnCommon($radius, $p, $gap, 14px, 500);
+
+  background: $bg;
+  color: $color;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background: darken($bg, 6%) !important;
+  }
+}
+
+
+@mixin exploreButton(
+  $bg: #ffffff,
+  $text: #58A186,
+  $icon-bg:  linear-gradient(87.12deg, #238495 -117.62%, #1E7A8C -51.97%, #C38635 6.26%, 
+    #167A7A 69.43%, #3A2270 140.05%),
+  $icon-color: #ffffff,
+  $radius: 47px,
+  $gap: 20px,
+  $p: 7px 15px,
+  $font-size: 16px,
+  $icon-size: 30px
+) {
+  @include btnCommon($radius, $p, $gap, $font-size, 600);
+
+  background: $bg;
+  color: $text;
+transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        transform 0.25s ease,
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
+  .btn-text {
+    white-space: nowrap;
+  }
+
+  .btn-icon {
+    margin-left: auto;
+    @include btnIcon($icon-size, $icon-bg, $icon-color);
+  }
+
+  &:hover {
+        transform: scale(0.96);
+    // transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    color:#58A186 ;
+  }
+}
+
+
+@mixin outlineIconButton(
+  $border-color: #ffffff,
+  $text-color: #ffffff,
+  $icon-color: #ffffff,
+  $radius: 40px,
+  $border-width: 1.5px,
+  $gap: 12px,
+  $py: 12px,
+  $px: 22px,
+  $font-size: 15px,
+  $icon-size: 28px
+) {
+  @include btnCommon($radius, $py $px, $gap, $font-size, 500);
+
+  background: transparent;
+  color: $text-color;
+  border: $border-width solid $border-color;
+
+  .btn-text {
+    white-space: nowrap;
+  }
+
+  .btn-icon {
+    @include btnIcon($icon-size, transparent, $icon-color);
+  }
+
+  &:hover {
+    // background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+    color: #ffffff;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+
+@mixin orderNowButton(
+  $bg: #58A186,
+  $color: #ffffff,
+  $radius: 40px,
+  $p: 14px 22px,
+  $gap: 12px,
+  $font-size: 16px,
+  $icon-size: 18px
+) {
+  @include btnCommon($radius, $p, $gap, $font-size, 600);
+
+  background: $bg;
+  color: $color;
+
+  .btn-icon {
+    @include btnIcon($icon-size, transparent, $color);
+  }
+
+  &:hover {
+    background: darken($bg, 6%);
+    transform: translateY(-2px);
+    color: #ffffff;
+  }
+
+  // &:active {
+  //   background: darken($bg, 10%);
+  //   transform: scale(0.97);
+  // }
+}
+
+
+

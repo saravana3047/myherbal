@@ -1,0 +1,519 @@
+import React, { useEffect, useState } from "react";
+import DataTable from "react-data-table-component";
+import Header from "./Header";
+import Footer from "./Footer";
+import API_BASE_URL from "../Config";
+
+const Brand = () => {
+  const [loading, setLoading] = useState(false);
+  const [brands, setBrands] = useState([]);
+  const [filteredBrands, setFilteredBrands] = useState([]);
+  const [filterText, setFilterText] = useState("");
+
+  const [name, setName] = useState("");
+  const [status, setStatus] = useState("Active");
+  const [message, setMessage] = useState("");
+
+  const [messagealert, setMessageAlert] = useState("");
+  const [messageType, setMessageType] = useState("");
+
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [editSlug, setEditSlug] = useState(null);
+
+  const [image, setImage] = useState(null);
+  const [preview, setPreview] = useState(null);
+
+  const token = localStorage.getItem("authToken");
+
+  // 🔹 Image preview handler
+  useEffect(() => {
+    if (!image) {
+      setPreview(null);
+      return;
+    }
+    const objectUrl = URL.createObjectURL(image);
+    setPreview(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [image]);
+
+  // 🔹 Fetch Brands
+  const fetchBrands = () => {
+    setLoading(true);
+    fetch(`${API_BASE_URL}api/brands`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.status && Array.isArray(data.data)) {
+          setBrands(data.data);
+          setFilteredBrands(data.data);
+        } else {
+          console.error("Unexpected response format:", data);
+        }
+      })
+      .catch((err) => console.error("Error fetching brands:", err))
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    fetchBrands();
+  }, []);
+
+  // 🔹 Search filter
+  useEffect(() => {
+    const result = brands.filter((cat) => {
+      return (
+        cat.name?.toLowerCase().includes(filterText.toLowerCase()) ||
+        cat.slug?.toLowerCase().includes(filterText.toLowerCase()) ||
+        cat.status?.toLowerCase().includes(filterText.toLowerCase())
+      );
+    });
+    setFilteredBrands(result);
+  }, [filterText, brands]);
+
+  // 🔹 Change Status
+  const handleStatusChange = (slug, currentStatus) => {
+    const newStatus = currentStatus === "Active" ? "InActive" : "Active";
+    if (!window.confirm(`Change status to ${newStatus}?`)) return;
+
+    fetch(`${API_BASE_URL}api/brands/status/${slug}`, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.status) {
+          setMessageAlert(`Status updated to ${newStatus} successfully!`);
+          setMessageType("success");
+          fetchBrands();
+        } else {
+          setMessageAlert("Failed to update status.");
+          setMessageType("danger");
+        }
+      })
+      .catch((err) => {
+        console.error("Error updating status:", err);
+        setMessageAlert("Error while updating status.");
+        setMessageType("danger");
+      })
+      .finally(() => {
+        setTimeout(() => {
+          setMessageAlert("");
+          setMessageType("");
+        }, 4000);
+      });
+  };
+
+  // 🔹 Add or Update Brand
+  const handleSaveBrand = (e) => {
+    e.preventDefault();
+    setMessage("");
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("is_home", 1);
+    formData.append("status", status);
+    if (image) formData.append("image", image);
+
+    const url = isEditMode
+      ? `${API_BASE_URL}api/brands/${editSlug}`
+      : `${API_BASE_URL}api/brands`;
+
+    const method = "POST";
+
+    fetch(url, {
+      method,
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.status === true) {
+          setMessageAlert(
+            isEditMode
+              ? "Brand updated successfully!"
+              : "Brand added successfully!"
+          );
+          setMessageType("success");
+          setName("");
+          setStatus("Active");
+          setImage(null);
+          setPreview(null);
+          setIsEditMode(false);
+          fetchBrands();
+
+          // Close modal
+          
+
+           setTimeout(() => {
+            const modalEl = document.getElementById("addBrandModal");
+            const modalInstance = window.bootstrap.Modal.getInstance(modalEl);
+
+            if (modalInstance) {
+              modalInstance.hide();
+            }
+ 
+            document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+ 
+            document.body.classList.remove('modal-open');
+            document.body.style.removeProperty('padding-right');
+
+          }, 500);
+
+
+        } else {
+          setMessageAlert("Failed to save brand.");
+          setMessageType("danger");
+        }
+      })
+      .catch((err) => {
+        console.error("Error saving brand:", err);
+        setMessageAlert("Something went wrong!");
+        setMessageType("danger");
+      })
+      .finally(() => {
+        setTimeout(() => {
+          setMessageAlert("");
+          setMessageType("");
+        }, 4000);
+      });
+  };
+
+  // 🔹 Edit Brand
+  const handleEdit = (row) => {
+    setIsEditMode(true);
+    setEditSlug(row.slug);
+    setName(row.name);
+    setStatus(row.status);
+    setPreview(row.image ? `${API_BASE_URL}public/brand/${row.image}` : `${API_BASE_URL}public/noimage.jpg`);
+    setImage(null);
+
+    const modalEl = document.getElementById("addBrandModal");
+    const modal = new window.bootstrap.Modal(modalEl);
+    modal.show();
+  };
+
+  // 🔹 Delete Brand
+  const handleDelete = (slug) => {
+    if (!window.confirm("Are you sure you want to delete this brand?"))
+      return;
+
+    fetch(`${API_BASE_URL}api/brands/${slug}`, {
+      method: "DELETE",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.status) {
+          setMessageAlert("Brand deleted successfully!");
+          setMessageType("success");
+          fetchBrands();
+        } else {
+          setMessageAlert("Failed to delete brand.");
+          setMessageType("danger");
+        }
+      })
+      .catch((err) => {
+        console.error("Error deleting brand:", err);
+        setMessageAlert("Error deleting brand.");
+        setMessageType("danger");
+      })
+      .finally(() => {
+        setTimeout(() => {
+          setMessageAlert("");
+          setMessageType("");
+        }, 4000);
+      });
+  };
+
+  // 🔹 Table Columns
+  const columns = [
+    {
+      name: "ID",
+      selector: (row) => row.id,
+      sortable: true,
+      width: "80px",
+    },
+    {
+      name: "Image",
+      cell: (row) => (
+        <img
+          src={
+            row.image
+              ? `${API_BASE_URL}public/brand/${row.image}`
+              : `${API_BASE_URL}public/noimage.jpg`
+          }
+          alt={row.name}
+          style={{
+            width: "50px",
+            height: "50px",
+            objectFit: "cover",
+            borderRadius: "6px",
+          }}
+        />
+      ),
+      width: "80px",
+    },
+    {
+      name: "Name",
+      selector: (row) => row.name,
+      sortable: true,
+    },
+    {
+      name: "Slug",
+      selector: (row) => row.slug,
+    },
+    {
+      name: "Status",
+      cell: (row) => (
+        <span
+          onClick={() => handleStatusChange(row.slug, row.status)}
+          style={{
+            color: row.status === "Active" ? "green" : "red",
+            fontWeight: "bold",
+            cursor: "pointer",
+            textDecoration: "underline",
+          }}
+          title="Click to change status"
+        >
+          {row.status}
+        </span>
+      ),
+    },
+    {
+      name: "Created At",
+      selector: (row) => new Date(row.created_at).toLocaleDateString("en-IN"),
+    },
+    {
+      name: "Actions",
+      cell: (row) => (
+        <div className="d-flex gap-2">
+          <button
+            className="btn btn-sm btn-label-primary btn-icon"
+            onClick={() => handleEdit(row)}
+            title="Edit Brand"
+          >
+            <i className="mdi mdi-pencil"></i>
+          </button>
+          <button
+            className="btn btn-sm btn-label-danger btn-icon"
+            onClick={() => handleDelete(row.slug)}
+            title="Delete Brand"
+          >
+            <i className="mdi mdi-delete"></i>
+          </button>
+        </div>
+      ),
+      ignoreRowClick: true,
+      allowOverflow: true,
+      button: true,
+    },
+  ];
+
+  return (
+    <>
+      <div id="layout-wrapper">
+        <Header />
+        {loading && (
+          <div className="overlay">
+            <div className="spinner"></div>
+          </div>
+        )}
+
+        <div className="main-content">
+          <div className="page-content">
+            <div className="container-fluid">
+              <div className="row">
+                <div className="col-12">
+                  <div className="page-title-box d-flex align-items-center justify-content-between">
+                    <h4 className="mb-sm-0">Brand</h4>
+                  </div>
+                </div>
+              </div>
+
+              <div className="row">
+                <div className="col-12">
+                  <div className="card">
+                    <div className="card-header d-flex align-items-center">
+                      <h4 className="card-title mb-0">Brand List</h4>
+                      <button
+                        type="button"
+                        className="btn btn-primary ms-auto"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addBrandModal"
+                        onClick={() => {
+                          setIsEditMode(false);
+                          setName("");
+                          setStatus("Active");
+                          setImage(null);
+                          setPreview(null);
+                        }}
+                      >
+                        <i className="mdi mdi-plus me-1"></i>Add Brand
+                      </button>
+                    </div>
+
+                    <div className="card-body">
+                      {messagealert && (
+                        <div
+                          className={`alert alert-${messageType} alert-dismissible fade show`}
+                          role="alert"
+                        >
+                          {messagealert}
+                          <button
+                            type="button"
+                            className="btn-close"
+                            onClick={() => setMessageAlert("")}
+                          ></button>
+                        </div>
+                      )}
+
+                      <div style={{ marginBottom: "15px" }}>
+                        <input
+                          type="text"
+                          placeholder="Filter by name, slug or status"
+                          className="form-control"
+                          value={filterText}
+                          onChange={(e) => setFilterText(e.target.value)}
+                          style={{ maxWidth: "300px" }}
+                        />
+                      </div>
+
+                      <DataTable
+                        className="table-bordered table-striped dt-responsive nowrap"
+                        columns={columns}
+                        data={filteredBrands}
+                        pagination
+                        highlightOnHover
+                        responsive
+                        striped
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 🔹 Add/Edit Modal */}
+          <div
+            className="modal fade"
+            id="addBrandModal"
+            tabIndex="-1"
+            aria-labelledby="addEventModalLabel"
+            aria-hidden="true"
+          >
+            <div className="modal-dialog modal-dialog-centered">
+              <form id="addEventForm" onSubmit={handleSaveBrand}>
+                <div className="modal-content">
+                  <div className="modal-header">
+                    <h5 className="modal-title" id="addEventModalLabel">
+                      {isEditMode ? "Edit Brand" : "Add New Brand"}
+                    </h5>
+                    <button
+                      type="button"
+                      className="btn-close"
+                      data-bs-dismiss="modal"
+                      aria-label="Close"
+                    ></button>
+                  </div>
+
+                  <div className="modal-body">
+                    <div className="row g-4">
+                      <div className="col-12">
+                        <label htmlFor="name" className="form-label">
+                          Name
+                        </label>
+                        <input
+                          type="text"
+                          className="form-control"
+                          id="name"
+                          placeholder="Brand name"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          required
+                        />
+                      </div>
+
+                      <div className="col-12">
+                        <label htmlFor="image" className="form-label">
+                          Image
+                        </label>
+                        <input
+                          type="file"
+                          className="form-control"
+                          id="image"
+                          accept="image/*"
+                          onChange={(e) => setImage(e.target.files[0])}
+                        />
+                        {preview && (
+                          <img
+                            src={preview}
+                            alt="Preview"
+                            style={{
+                              width: "80px",
+                              height: "80px",
+                              marginTop: "10px",
+                              borderRadius: "8px",
+                              objectFit: "cover",
+                              border: "1px solid #ccc",
+                            }}
+                          />
+                        )}
+                      </div>
+
+                      <div className="col-6">
+                        <label className="form-label">Status</label>
+                        <select
+                          className="form-select"
+                          id="statusData"
+                          name="status"
+                          value={status}
+                          onChange={(e) => setStatus(e.target.value)}
+                        >
+                          <option value="Active">Active</option>
+                          <option value="InActive">Inactive</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="modal-footer">
+                    <button
+                      type="button"
+                      className="btn btn-light"
+                      data-bs-dismiss="modal"
+                    >
+                      Cancel
+                    </button>
+                    <button type="submit" className="btn btn-primary">
+                      {isEditMode ? "Update Brand" : "Add Brand"}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <Footer />
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Brand;

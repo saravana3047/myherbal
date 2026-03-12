@@ -1,0 +1,110 @@
+.login-register {
+  .login-img {
+    text-align: center;
+    border-right: 1px solid var(--tint);
+    img {
+      width: 495px;
+      object-fit: contain;
+    }
+  }
+  .nav-tabs {
+    height: 56px;
+    border: 1px solid var(--primary) !important;
+    border-radius: 10px;
+    padding: 3px;
+    width: 330px;
+    margin-bottom: 58px;
+    li {
+       width: 50%;
+        button { 
+            width: 100%;
+            height: 100%;
+            border-radius: 12px !important;
+            color: var(--mainPrimary) !important;
+        &.active {
+          background: var(--mainPrimary) !important;
+          color: var(--light) !important;
+        }
+      }
+    }
+    
+  }
+  .form-check-input:checked {
+    background-color: var(--primary) !important;
+    border-color:  var(--primary) !important;
+  }
+  .form-check {
+    display: flex !important;
+    align-items: center;
+    gap: 15px;
+  }
+  .check-spacce {
+    margin-bottom: 25px;
+  }
+  
+  .form-icon {
+    position: relative; 
+    input {
+      padding-left: 35px;
+      ::placeholder {
+        font-weight: 400;
+        font-size: 14px;
+      }
+    }
+    img {
+      position: absolute;
+      top: 30px;
+      left: 10px;
+    }
+  }
+  b {
+    font-weight: 700;
+    font-size: 14px;
+    background:var(--mainPrimary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .form-icon-1 {
+    position: unset !important;
+  }
+  .form-icon-2 {
+    top: 36px !important;
+  }
+  .otp-login {
+     input {
+      flex-shrink: 0;
+     }
+  }
+}
+/* Responsive styles */
+/* // X-Small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+
+}
+
+/* // Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  
+}
+
+/* // Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  
+
+}
+        
+
+
+/* // Large devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {}
+
+/* // Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) and (max-width: 1400.98px) {}
+
+/* // For 2k Monitors, (more than 1401 px) */
+@media (min-width: 1401px) and (max-width: 1599.98px) {}
+
+@media (min-width: 1600px) and (max-width: 2559.98px) {}
+
+@media (min-width: 2560px) {}

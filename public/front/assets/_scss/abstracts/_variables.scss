@@ -1,0 +1,58 @@
+//  ------------------ define font-family  ------------------
+
+:root {
+    --mainPrimary: linear-gradient(87.12deg, #238495 -117.62%, #1E7A8C -51.97%, #C38635 6.26%, 
+    #167A7A 69.43%, #3A2270 140.05%);
+    --primary:#58A186;
+    --primaryLight:rgba(88, 161, 134, 0.18);
+
+    --secondary:#000000;
+    --secondaryLigher:#3D3D3D;
+    --secondaryLight:#3C3C3C;
+    --secondaryDark:#505050;
+
+    --neutralDarker:#FF8D28;
+    --neutralDark:#FFCC00;
+    --neutral:#184363;
+    --neutralLight:#163216;
+    --neutralLighter: #0F62C7;
+    --neutralLightest: rgba(241, 87, 87, 0.04);
+    --neutralLightester: rgba(226, 85, 85, 0.2);
+
+    --tertiary:#E25555;
+    --tertiaryDark:#1C4E70;
+    --tertiaryNeutral:rgba(88, 161, 134, 0.2);
+    --tertiaryNeutraler:rgba(72, 115, 149, 0.2);
+    --tertiaryNeutralerbg:rgba(228, 234, 237, 0.29);
+    --tertiaryLight:rgba(252, 123, 147, 0.2);
+    --tertiaryLighter: #FC7B93;
+    --tertiaryLightest: #487395;
+    
+    --tint:#ECECEC;
+    --tintDark:#656565;
+    --tintDarker:#c5c5c5;
+    --tintDarkest:#f3f3f3;
+    --tintDarkLight:#DBDBDB;
+    --tintDarkLighter:#DBDBDB;
+
+
+
+     --light:#ffffff;
+     --lighter: rgba(248, 217, 214, 0.29);
+     --lightDarker: rgba(252, 123, 147, 0.2);
+    --lightDark: #FC7B93;
+         
+    --grey:#f6f6f6;
+    --greyTwo:#635037;
+    --greyThree:#812636;
+
+
+    
+   
+}
+
+
+// ------------------ define colors ------------------
+
+// $primary-color:'Nunito', sans-serif; 
+// $secondary-color:'Nunito', sans-serif; 

@@ -1,0 +1,72 @@
+.btn {
+    font-weight: 600;
+    border-radius: 50px;
+    font-size: 14px;
+    padding: 0;
+}
+button {
+    border-radius: 50px;
+    &:active,
+    &:focus,
+    &:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    background: unset !important; 
+    transform: scale(0.96);
+    }
+}
+
+.transparent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--tintDark);
+    &:hover {
+        color: var(--tintDark);
+    }
+}
+// .btn-main { @include primaryButton(); }
+.btn-explore { @include exploreButton(); }
+.btn-outline { @include outlineIconButton(); }
+.btn-order   { @include orderNowButton(); }
+
+.btn-main {
+    background: var(--mainPrimary);
+    border-color: transparent;
+    border-width: 1px;
+    color: var(--light);
+
+    /* FIXED → Added transition: */
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        transform 0.25s ease,
+        box-shadow 0.35s ease,
+        filter 0.35s ease;
+
+    &:hover,
+    &:focus,
+    &:focus-visible,
+    &:active {
+        transform: scale(0.96);
+        background: var(--mainPrimary) !important;
+        border-color: transparent;
+        outline: none !important;
+        box-shadow: none !important;
+        color: var(--light) !important;
+
+        i {
+            color: var(--light) !important;
+            transition: color 0.35s ease; /* smooth icon color */
+        }
+    }
+}
+
+.btn-css {
+  padding: 12px 18px;
+}
+.btn-css-1 {
+  padding: 8px 18px;
+}
+

@@ -1,0 +1,86 @@
+.login-register .login-img {
+  text-align: center;
+  border-right: 1px solid var(--tint);
+}
+.login-register .login-img img {
+  width: 495px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.login-register .nav-tabs {
+  height: 56px;
+  border: 1px solid var(--primary) !important;
+  border-radius: 10px;
+  padding: 3px;
+  width: 330px;
+  margin-bottom: 58px;
+}
+.login-register .nav-tabs li {
+  width: 50%;
+}
+.login-register .nav-tabs li button {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px !important;
+  color: var(--mainPrimary) !important;
+}
+.login-register .nav-tabs li button.active {
+  background: var(--mainPrimary) !important;
+  color: var(--light) !important;
+}
+.login-register .form-check-input:checked {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.login-register .form-check {
+  display: flex !important;
+  align-items: center;
+  gap: 15px;
+}
+.login-register .check-spacce {
+  margin-bottom: 25px;
+}
+.login-register .form-icon {
+  position: relative;
+}
+.login-register .form-icon input {
+  padding-left: 35px;
+}
+.login-register .form-icon input ::-moz-placeholder {
+  font-weight: 400;
+  font-size: 14px;
+}
+.login-register .form-icon input ::placeholder {
+  font-weight: 400;
+  font-size: 14px;
+}
+.login-register .form-icon img {
+  position: absolute;
+  top: 30px;
+  left: 10px;
+}
+.login-register b {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--mainPrimary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.login-register .form-icon-1 {
+  position: unset !important;
+}
+.login-register .form-icon-2 {
+  top: 36px !important;
+}
+.login-register .otp-login input {
+  flex-shrink: 0;
+}
+
+/* Responsive styles */
+/* // X-Small devices (portrait phones, less than 576px) */
+/* // Small devices (landscape phones, 576px and up) */
+/* // Medium devices (tablets, 768px and up) */
+/* // Large devices (desktops, 992px and up) */
+/* // Extra large devices (large desktops, 1200px and up) */
+/* // For 2k Monitors, (more than 1401 px) */

@@ -1,0 +1,197 @@
+
+  #product-list {
+      .owl-nav {
+      button.owl-prev,
+      button.owl-next {
+          span {
+              display: none;
+          }
+        background: var(--secondaryLigher) !important;
+        border: none !important;
+        font-size: 22px;
+        color: var(--light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        border-radius: 50%;
+        top: 20%;
+      }
+      button.owl-prev {
+        left: -30px;
+      }button.owl-next {
+        right: -45px;
+      }
+      button.owl-prev::before {
+        content: "\f053"; // chevron-left
+        font-family: "Font Awesome 7 Free";
+        font-weight: 900;
+      }
+
+      button.owl-next::before {
+        content: "\f054"; // chevron-right
+        font-family: "Font Awesome 7 Free";
+        font-weight: 900;
+      }
+    }
+    .owl-dots.disabled,
+    .owl-nav.disabled {
+      display: block;
+    }
+    .product-thumb {
+     &:hover {
+      border: 1px solid var(--primary);
+     }
+    }
+  }
+
+
+
+#testimonial,
+#offer-banner {
+  .owl-dots.disabled,
+  .owl-nav.disabled {
+    display: none;
+  }
+  .owl-dots {
+    .owl-dot {
+       &.active {
+          span {
+            background-color: var(--primary);
+             width: 80px;
+          }
+        }
+      span {
+        background-color: #ABD0C3;
+        width: 25px;
+        height: 6px;
+        border-radius: 5px;
+       
+      }
+       
+    }
+   
+  }
+}
+
+/* Responsive styles */
+/* // X-Small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) { 
+      #product-list {
+      .owl-nav.disabled {
+        display: none !important;
+      }
+      .owl-dots {
+        .owl-dot {
+          &.active {
+              span {
+                background-color: var(--primary);
+                width: 80px;
+              }
+            }
+          span {
+            background-color: #ABD0C3;
+            width: 25px;
+            height: 6px;
+            border-radius: 5px;
+          
+          }
+          
+        }
+      
+      }
+    }
+}
+
+/* // Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) { 
+ #product-list {
+      .owl-nav.disabled {
+        display: none !important;
+      }
+      .owl-dots {
+        .owl-dot {
+          &.active {
+              span {
+                background-color: var(--primary);
+                width: 80px;
+              }
+            }
+          span {
+            background-color: #ABD0C3;
+            width: 25px;
+            height: 6px;
+            border-radius: 5px;
+          
+          }
+          
+        }
+      
+      }
+    }
+   
+}
+
+/* // Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) { 
+    #product-list {
+      .owl-nav.disabled {
+        display: none !important;
+      }
+      .owl-dots {
+        .owl-dot {
+          &.active {
+              span {
+                background-color: var(--primary);
+                width: 80px;
+              }
+            }
+          span {
+            background-color: #ABD0C3;
+            width: 25px;
+            height: 6px;
+            border-radius: 5px;
+          
+          }
+          
+        }
+      
+      }
+    }
+}
+
+/* // Large devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) { 
+      
+}
+
+/* // Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) and (max-width: 1400.98px) {
+   
+}
+
+/* // For 2k Monitors, (more than 1401 px) */
+@media (min-width: 1401px) and (max-width: 1599.98px) {
+    
+}
+
+@media (min-width: 1600px) and (max-width: 2559.98px) {
+    
+}
+
+@media (min-width: 2560px) {
+  
+}
+
+
+
+
+
+
+
+
+
+
+
